@@ -1,0 +1,197 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Turtle Trails — a playful Logo coding game for kids." />
+  <title>Turtle Trails</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="stars" aria-hidden="true"></div>
+  <header class="topbar">
+    <a class="brand" href="#" aria-label="Turtle Trails home">
+      <span class="brand-mark">🐢</span>
+      <span><b>Turtle</b> Trails</span>
+    </a>
+    <nav class="mode-nav" aria-label="Game modes">
+      <button class="mode-button active" data-mode="adventure">🗺️ Adventure</button>
+      <button class="mode-button" data-mode="missions">⭐ Missions</button>
+      <button class="mode-button" data-mode="free">🎨 Free Draw</button>
+    </nav>
+    <div class="top-actions">
+      <div class="progress-pill" title="Progress saved on this device">
+        <span>⭐</span><strong id="starCount">0</strong><span id="progressTotal">/ 29</span>
+      </div>
+      <span class="saved-badge" id="savedBadge">✓ Saved</span>
+      <button class="command-card-button" id="helpButton" aria-label="Open quick command card">🧰 <span>Commands</span></button>
+      <button class="icon-button settings-button" id="settingsButton" aria-label="Open settings">⚙</button>
+    </div>
+  </header>
+
+  <main class="game-shell">
+    <section class="mission-panel" aria-label="Learning path">
+      <div class="panel-heading">
+        <div>
+          <p class="eyebrow" id="sidebarEyebrow">YOUR ADVENTURE</p>
+          <h1 id="sidebarTitle">Learning path</h1>
+        </div>
+        <span class="planet">🪐</span>
+      </div>
+      <div id="missionList" class="mission-list"></div>
+      <div class="tip-card">
+        <span class="bulb">💡</span>
+        <div><strong>Explorer tip</strong><p id="tipText">Mistakes are how coders discover new things!</p></div>
+      </div>
+    </section>
+
+    <section class="workspace">
+      <div class="canvas-card">
+        <div class="canvas-toolbar">
+          <div>
+            <p class="eyebrow" id="worldEyebrow">CHAPTER 1 · LESSON 1</p>
+            <h2 id="missionTitle">First Steps</h2>
+          </div>
+          <div class="canvas-actions">
+            <button class="text-button" id="clearButton">↻ Reset</button>
+            <button class="text-button" id="saveButton">↓ Save art</button>
+          </div>
+        </div>
+        <div class="coding-mode-switch" aria-label="Coding input mode">
+          <button class="coding-mode-button active" id="commanderModeButton">⚡ Commander</button>
+          <button class="coding-mode-button" id="programModeButton">📄 Program Page <span id="programLock">🔒</span></button>
+        </div>
+        <div class="lesson-progress" id="lessonProgress" aria-label="Lesson progress"></div>
+        <div class="mission-prompt">
+          <div class="guide-avatar" aria-hidden="true">🐢</div>
+          <div class="guide-copy">
+            <p id="lessonSay"></p>
+            <div class="lesson-task" id="missionPrompt"></div>
+            <div class="lesson-tools">
+              <button class="lesson-button" id="speakButton">🔊 Read to me</button>
+              <button class="lesson-button" id="hintButton">💡 Hint</button>
+              <button class="lesson-button next-button" id="nextLessonButton" hidden>Next lesson →</button>
+            </div>
+            <div class="hint-box" id="hintBox" hidden></div>
+          </div>
+        </div>
+        <div class="canvas-wrap">
+          <canvas id="turtleCanvas" width="900" height="600" aria-label="Drawing made by your Logo code"></canvas>
+          <div class="run-message" id="runMessage" role="status" aria-live="polite"></div>
+        </div>
+      </div>
+
+      <section class="commander-panel" id="commanderPanel" aria-label="Commander immediate command input">
+        <div class="commander-heading">
+          <div><p class="eyebrow">COMMANDER</p><h2>One step at a time</h2></div>
+          <span class="immediate-badge">⚡ Runs right away</span>
+        </div>
+        <div class="commander-shelf" id="commanderShelf" aria-label="Suggested commands"></div>
+        <form class="commander-form" id="commanderForm">
+          <span class="commander-prompt" aria-hidden="true">›</span>
+          <input id="commanderInput" type="text" spellcheck="false" autocomplete="off" aria-label="Type one Logo command" placeholder="Type one command…" />
+          <button class="commander-run" id="commanderRun" type="submit">Do it! <span>↵</span></button>
+        </form>
+        <div class="commander-help"><span>Press <kbd>Enter</kbd> to run</span><span>Press <kbd>↑</kbd> to bring back a command</span></div>
+        <div class="command-history-wrap">
+          <div class="history-heading"><strong>What Tavi has done</strong><div class="history-actions"><button id="undoCommandButton" type="button">↶ Undo</button><button id="replayAllButton" type="button">▶ Replay all</button><button id="clearHistoryButton" type="button">Clear</button></div></div>
+          <ol class="command-history" id="commandHistory"><li class="empty-history">Your commands will appear here.</li></ol>
+        </div>
+        <div class="commander-coach" id="commanderCoach">
+          <div class="coach-avatar" aria-hidden="true">🐢</div>
+          <div class="coach-copy"><strong id="coachTitle">Tavi is ready</strong><p id="coachMessage">Try one command and I’ll help you understand what happened.</p><div class="goal-progress"><span id="goalProgressBar"></span></div></div>
+        </div>
+        <div class="prediction-box" id="predictionBox" hidden>
+          <strong>Make a prediction</strong><p>Which way will Tavi face after this turn?</p>
+          <div class="prediction-options"><button type="button" data-prediction="left">↰ Left</button><button type="button" data-prediction="same">↑ Same</button><button type="button" data-prediction="right">↱ Right</button></div>
+        </div>
+        <button class="history-to-program" id="historyToProgramButton" type="button" disabled>📄 Move these steps to Program Page <span>🔒</span></button>
+      </section>
+
+      <div class="code-card">
+        <div class="code-heading">
+          <div>
+            <p class="eyebrow">PROGRAM PAGE</p>
+            <h2>Run many steps together</h2>
+          </div>
+          <label class="speed-control">Speed
+            <input id="speedInput" type="range" min="1" max="5" value="3" aria-label="Turtle speed" />
+          </label>
+        </div>
+        <div class="command-shelf" id="commandShelf" aria-label="Clickable Logo commands"></div>
+        <div class="editor-wrap">
+          <div class="line-numbers" id="lineNumbers">1</div>
+          <textarea id="codeInput" spellcheck="false" aria-label="Logo code editor"></textarea>
+        </div>
+        <div class="editor-footer">
+          <p id="codeStatus"><span class="status-dot"></span> Ready for adventure</p>
+          <div class="run-actions">
+            <button class="secondary-button" id="exampleButton">Try an example</button>
+            <button class="run-button" id="runButton"><span>▶</span> Run code</button>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <dialog id="helpDialog" class="command-card-dialog">
+    <div class="dialog-head">
+      <div><p class="eyebrow">QUICK COMMAND CARD</p><h2>Tavi’s turtle toolbox</h2><p>Tap any command to add it to your code.</p></div>
+      <button id="closeHelp" class="icon-button" aria-label="Close command card">×</button>
+    </div>
+    <div class="reference-sections">
+      <section class="reference-group">
+        <h3><span>🧭</span> Move & turn</h3>
+        <div class="command-grid">
+          <button class="reference-command" data-command="forward 100"><code>forward 100</code><span>Move ahead 100 steps</span><small>+ add</small></button>
+          <button class="reference-command" data-command="back 50"><code>back 50</code><span>Move backward 50 steps</span><small>+ add</small></button>
+          <button class="reference-command" data-command="right 90"><code>right 90</code><span>Turn right 90 degrees</span><small>+ add</small></button>
+          <button class="reference-command" data-command="left 90"><code>left 90</code><span>Turn left 90 degrees</span><small>+ add</small></button>
+        </div>
+      </section>
+      <section class="reference-group">
+        <h3><span>🎨</span> Draw & travel</h3>
+        <div class="command-grid">
+          <button class="reference-command" data-command="color purple"><code>color purple</code><span>Make the trail purple</span><small>+ add</small></button>
+          <button class="reference-command" data-command="penup"><code>penup</code><span>Move without drawing</span><small>+ add</small></button>
+          <button class="reference-command" data-command="pendown"><code>pendown</code><span>Start drawing again</span><small>+ add</small></button>
+          <button class="reference-command" data-command="home"><code>home</code><span>Return to the center</span><small>+ add</small></button>
+        </div>
+      </section>
+      <section class="reference-group wide-group">
+        <h3><span>🔁</span> Loops & cleanup</h3>
+        <div class="command-grid">
+          <button class="reference-command loop-command" data-command="repeat"><code>repeat 4 [<br>&nbsp; forward 80<br>&nbsp; right 90<br>]</code><span>Run the commands inside four times</span><small>+ add</small></button>
+          <button class="reference-command" data-command="clear"><code>clear</code><span>Erase the whole drawing</span><small>+ add</small></button>
+        </div>
+      </section>
+    </div>
+    <div class="shortcut-strip"><strong>Short versions:</strong><code>fd</code> forward · <code>bk</code> back · <code>rt</code> right · <code>lt</code> left · <code>pu</code> penup · <code>pd</code> pendown</div>
+  </dialog>
+
+  <dialog id="welcomeDialog" class="welcome-dialog">
+    <div class="welcome-turtle">🐢</div>
+    <p class="eyebrow">WELCOME, EXPLORER!</p>
+    <h2>I’m Tavi the Turtle</h2>
+    <p>Give me coding commands and we’ll draw our way across the stars. I’ll help whenever you get stuck.</p>
+    <button class="run-button welcome-button" id="startAdventureButton">Start adventure →</button>
+  </dialog>
+
+  <dialog id="settingsDialog" class="settings-dialog">
+    <div class="dialog-head"><div><p class="eyebrow">SETTINGS</p><h2>Progress on this device</h2></div><button id="closeSettings" class="icon-button" aria-label="Close settings">×</button></div>
+    <div class="save-info-card"><span>💾</span><div><strong>Your place saves automatically</strong><p>Lessons and missions stay saved in this browser on this device.</p></div></div>
+    <div class="settings-danger"><div><strong>Start the whole adventure over</strong><p>This erases completed lessons, missions, and the current drawing.</p></div><button id="openResetDialog" class="danger-button">Start Over…</button></div>
+  </dialog>
+
+  <dialog id="resetDialog" class="reset-dialog">
+    <div class="reset-icon">↻</div><p class="eyebrow">JUST TO MAKE SURE</p><h2>Start over from Chapter 1?</h2>
+    <p>All Turtle Trails progress saved on this device will be erased. This cannot be undone.</p>
+    <div class="confirm-actions"><button id="cancelReset" class="cancel-button">Keep my progress</button><button id="confirmReset" class="danger-button">Yes, start over</button></div>
+  </dialog>
+
+  <script src="app.js"></script>
+</body>
+</html>
